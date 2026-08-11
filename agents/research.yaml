@@ -1,0 +1,47 @@
+name: research
+version: "1.0.0"
+
+description: >
+  Searches the web for information using Tavily and returns the complete
+  search results without summarizing or modifying them.
+
+capabilities:
+  - web search
+  - internet search
+  - information retrieval
+  - current information lookup
+  - research
+
+module_name: research_agent
+
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      description: The search query to execute against the web.
+
+  required:
+    - query
+
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      description: The complete web search results returned by Tavily.
+
+  required:
+    - results
+
+constraints:
+  - Perform a web search using the provided query.
+  - Return the complete search results.
+  - Do not summarize the search results.
+  - Do not omit relevant search results.
+  - Do not modify the content of the search results unnecessarily.
+
+examples:
+  - description: Search the web for the latest LangGraph information.
+    input:
+      query: "latest LangGraph documentation and updates"

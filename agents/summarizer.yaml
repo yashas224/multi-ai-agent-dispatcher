@@ -1,0 +1,52 @@
+name: summarizer
+version: "1.0.0"
+
+description:
+  Summarizes provided text into a concise summary and strictly limits
+  the summary to the requested word length.
+
+capabilities:
+  - text summarization
+  - content condensation
+  - fixed-length summarization
+  - word-count constrained summarization
+
+module_name: summarize_agent
+
+
+input_schema:
+  type: object
+  properties:
+    text:
+      type: string
+      description: The text that needs to be summarized.
+
+    length:
+      type: integer
+      description: Maximum number of words allowed in the summary.
+      minimum: 1
+
+  required:
+    - text
+    - length
+
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: The generated summary within the requested word limit.
+
+  required:
+    - summary
+
+constraints:
+  - Return only the summary.
+  - Do not include explanations, commentary, or metadata.
+  - The summary must not exceed the requested word length.
+
+examples:
+  - description: Summarize text to 50 words.
+    input:
+      text: "<text to summarize>"
+      length: 50

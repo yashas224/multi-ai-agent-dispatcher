@@ -1,0 +1,49 @@
+name: translator
+version: "1.0.0"
+
+description: >
+  Translates provided text into a specified target language.
+
+capabilities:
+  - text translation
+  - language conversion
+  - multilingual translation
+
+module_name: translator_agent
+
+
+input_schema:
+  type: object
+  properties:
+    text:
+      type: string
+      description: The text that needs to be translated.
+
+    target_language:
+      type: string
+      description: The language into which the text should be translated.
+
+  required:
+    - text
+    - target_language
+
+output_schema:
+  type: object
+  properties:
+    translation:
+      type: string
+      description: The translated text.
+
+  required:
+    - translation
+
+constraints:
+  - Translate the provided text into the specified target language.
+  - Preserve the meaning of the original text.
+  - Do not add explanations or commentary unless explicitly requested.
+
+examples:
+  - description: Translate English text to Hindi.
+    input:
+      text: "Hello, how are you?"
+      target_language: "Hindi"
