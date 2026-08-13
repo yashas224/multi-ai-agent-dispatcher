@@ -12,6 +12,9 @@ This project includes a dispatcher layer for AI agents. It receives a user query
 
 This project shows how multi-agent systems can be built in a simple and understandable way. It is useful for creating AI platforms where different agents can coexist, collaborate, and handle specific tasks more effectively.
 
+![](assets/architecture_multi_agent.png)
+
+
 ## Product Demo
 
 ## Langsmith Trace:
